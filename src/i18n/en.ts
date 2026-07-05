@@ -10,6 +10,8 @@ export const en: Content = {
 		skills: 'Skills',
 		projects: 'Projects',
 		contact: 'Contact',
+		openMenu: 'Open menu',
+		closeMenu: 'Close menu',
 	},
 	hero: {
 		greeting: "Hi, I'm",

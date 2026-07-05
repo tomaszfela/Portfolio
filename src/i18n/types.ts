@@ -13,6 +13,8 @@ export interface Content {
 		skills: string;
 		projects: string;
 		contact: string;
+		openMenu: string;
+		closeMenu: string;
 	};
 	hero: {
 		greeting: string;

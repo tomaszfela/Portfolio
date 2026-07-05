@@ -11,6 +11,8 @@ export const pl: Content = {
 		skills: 'Umiejętności',
 		projects: 'Projekty',
 		contact: 'Kontakt',
+		openMenu: 'Otwórz menu',
+		closeMenu: 'Zamknij menu',
 	},
 	hero: {
 		greeting: 'Cześć, jestem',
