@@ -1,0 +1,58 @@
+---
+import Reveal from '../ui/Reveal.astro';
+import SkillBadge from '../ui/SkillBadge.astro';
+import { getContent } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getContent(lang);
+---
+
+<section id="skills">
+	<div class="container">
+		<Reveal as="h2">{content.skills.title}</Reveal>
+		<div class="categories">
+			{
+				content.skills.categories.map((category, i) => (
+					<Reveal as="div" class="category" delay={i * 100}>
+						<h3>{category.name}</h3>
+						<div class="badges">
+							{category.items.map((item) => (
+								<SkillBadge label={item} />
+							))}
+						</div>
+					</Reveal>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	h2 {
+		font-size: clamp(1.75rem, 4vw, 2.25rem);
+		margin-bottom: var(--space-4);
+	}
+
+	.categories {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: var(--space-4);
+	}
+
+	.category h3 {
+		font-size: 1.1rem;
+		margin-bottom: var(--space-2);
+		color: var(--color-primary-2);
+	}
+
+	.badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+</style>

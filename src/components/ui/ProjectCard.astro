@@ -1,0 +1,95 @@
+---
+import type { Project } from '../../data/projects';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+	project: Project;
+	lang: Lang;
+	viewRepoLabel: string;
+	viewDemoLabel: string;
+	exampleBadgeLabel: string;
+}
+
+const { project, lang, viewRepoLabel, viewDemoLabel, exampleBadgeLabel } = Astro.props;
+---
+
+<article class="project-card reveal" data-category={project.category}>
+	{project.isPlaceholder && <span class="badge">{exampleBadgeLabel}</span>}
+	<h3>{project.title[lang]}</h3>
+	<p>{project.description[lang]}</p>
+	<ul class="tags">
+		{project.tags.map((tag) => <li>{tag}</li>)}
+	</ul>
+	{
+		!project.isPlaceholder && (
+			<div class="links">
+				{project.repoUrl && (
+					<a class="btn btn-secondary" href={project.repoUrl} target="_blank" rel="noreferrer">
+						{viewRepoLabel}
+					</a>
+				)}
+				{project.demoUrl && (
+					<a class="btn btn-secondary" href={project.demoUrl} target="_blank" rel="noreferrer">
+						{viewDemoLabel}
+					</a>
+				)}
+			</div>
+		)
+	}
+</article>
+
+<style>
+	.project-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		padding: var(--space-3);
+		background: var(--color-bg-elevated);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+	}
+
+	.badge {
+		position: absolute;
+		top: var(--space-2);
+		right: var(--space-2);
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		padding: 0.25rem 0.6rem;
+		border-radius: var(--radius-sm);
+		background: var(--gradient-brand);
+		color: white;
+	}
+
+	.tags {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding: 0;
+		margin: 0;
+	}
+
+	.tags li {
+		font-size: 0.75rem;
+		padding: 0.25rem 0.6rem;
+		border-radius: var(--radius-sm);
+		background: rgba(255, 255, 255, 0.05);
+		color: var(--color-text-muted);
+	}
+
+	.links {
+		display: flex;
+		gap: var(--space-2);
+		margin-top: auto;
+		padding-top: var(--space-1);
+	}
+
+	.links .btn {
+		padding: 0.5rem 1rem;
+		font-size: 0.875rem;
+	}
+</style>

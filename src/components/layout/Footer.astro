@@ -1,0 +1,59 @@
+---
+import { getContent } from '../../i18n/utils';
+import { social } from '../../data/social';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getContent(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<p>&copy; {year} {content.footer.rights}</p>
+		<div class="social">
+			<a href={social.github} target="_blank" rel="noreferrer">GitHub</a>
+			<a href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+			<a href={`mailto:${social.email}`}>Email</a>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.footer-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		padding-block: var(--space-3);
+	}
+
+	.footer-inner p {
+		font-size: 0.875rem;
+		margin: 0;
+	}
+
+	.social {
+		display: flex;
+		gap: var(--space-3);
+	}
+
+	.social a {
+		text-decoration: none;
+		color: var(--color-text-muted);
+		font-size: 0.875rem;
+	}
+
+	.social a:hover {
+		color: var(--color-text);
+	}
+</style>

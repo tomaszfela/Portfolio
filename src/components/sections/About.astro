@@ -1,0 +1,87 @@
+---
+import Reveal from '../ui/Reveal.astro';
+import { getContent } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getContent(lang);
+---
+
+<section id="about">
+	<div class="container">
+		<Reveal as="h2">{content.about.title}</Reveal>
+		<div class="about-grid">
+			<Reveal as="div" class="paragraphs">
+				{content.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+			</Reveal>
+			<Reveal as="div" class="highlights" delay={150}>
+				{
+					content.about.highlights.map((highlight) => (
+						<div class="highlight">
+							<span class="value">{highlight.value}</span>
+							<span class="label">{highlight.label}</span>
+						</div>
+					))
+				}
+			</Reveal>
+		</div>
+	</div>
+</section>
+
+<style>
+	h2 {
+		font-size: clamp(1.75rem, 4vw, 2.25rem);
+		margin-bottom: var(--space-4);
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		gap: var(--space-6);
+	}
+
+	.paragraphs {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.highlights {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	.highlight {
+		display: flex;
+		flex-direction: column;
+		padding: var(--space-2);
+		background: var(--color-bg-elevated);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+	}
+
+	.value {
+		font-size: 1.5rem;
+		font-weight: 700;
+		background: var(--gradient-brand);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	.label {
+		color: var(--color-text-muted);
+		font-size: 0.875rem;
+	}
+
+	@media (max-width: 768px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

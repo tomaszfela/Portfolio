@@ -1,0 +1,74 @@
+---
+import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import { getContent } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getContent(lang);
+const homeHref = lang === 'en' ? '/en/' : '/';
+---
+
+<header class="site-header">
+	<div class="container header-inner">
+		<a href={homeHref} class="logo" aria-label="Home">{'</>'}</a>
+		<nav>
+			<a href="#about">{content.nav.about}</a>
+			<a href="#skills">{content.nav.skills}</a>
+			<a href="#projects">{content.nav.projects}</a>
+			<a href="#contact">{content.nav.contact}</a>
+		</nav>
+		<LanguageSwitcher lang={lang} />
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: rgba(11, 14, 20, 0.75);
+		backdrop-filter: blur(12px);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding-block: var(--space-2);
+	}
+
+	.logo {
+		font-family: var(--font-mono);
+		font-weight: 700;
+		text-decoration: none;
+		color: var(--color-text);
+	}
+
+	nav {
+		display: flex;
+		gap: var(--space-3);
+	}
+
+	nav a {
+		text-decoration: none;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+		transition: color 0.2s ease;
+	}
+
+	nav a:hover {
+		color: var(--color-text);
+	}
+
+	@media (max-width: 640px) {
+		nav {
+			display: none;
+		}
+	}
+</style>

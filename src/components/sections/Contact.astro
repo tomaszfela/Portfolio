@@ -1,0 +1,51 @@
+---
+import Reveal from '../ui/Reveal.astro';
+import { getContent } from '../../i18n/utils';
+import { social } from '../../data/social';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = getContent(lang);
+---
+
+<section id="contact">
+	<div class="container">
+		<Reveal as="div" class="contact-inner">
+			<h2>{content.contact.title}</h2>
+			<p>{content.contact.description}</p>
+			<div class="cta">
+				<a class="btn btn-primary" href={`mailto:${social.email}`}>{content.contact.emailLabel}</a>
+				<a class="btn btn-secondary" href={social.github} target="_blank" rel="noreferrer">GitHub</a>
+				<a class="btn btn-secondary" href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+			</div>
+		</Reveal>
+	</div>
+</section>
+
+<style>
+	.contact-inner {
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-2);
+		max-width: 50ch;
+		margin-inline: auto;
+	}
+
+	h2 {
+		font-size: clamp(1.75rem, 4vw, 2.25rem);
+	}
+
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+	}
+</style>
